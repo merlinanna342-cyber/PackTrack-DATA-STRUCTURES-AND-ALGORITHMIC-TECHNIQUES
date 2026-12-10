@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Demo Payment | PackTrack{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6 col-md-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="mb-0">Demo Payment</h3>
+          <span class="badge bg-info text-dark">Test Mode</span>
+        </div>
+        <div class="alert alert-warning small">
+          Demonstration only. No real payment is processed and no money will be deducted.
+        </div>
+        <div class="bg-light rounded p-3 mb-4">
+          <div class="d-flex justify-content-between"><span>Tracking number</span><strong>{{ package.tracking_no }}</strong></div>
+          <div class="d-flex justify-content-between mt-2"><span>Receiver</span><strong>{{ package.receiver_name }}</strong></div>
+          <hr>
+          <div class="d-flex justify-content-between fs-5"><strong>Shipping amount</strong><strong class="text-success">Rs. {{ "%.2f"|format(package.cost) }}</strong></div>
+        </div>
+        <form method="POST">
+          <label for="payment_method" class="form-label fw-semibold">Choose a demo payment method</label>
+          <select class="form-select mb-3" id="payment_method" name="payment_method" required>
+            <option value="" disabled selected>Select payment method</option>
+            {% for method in methods %}<option value="{{ method }}">{{ method }}</option>{% endfor %}
+          </select>
+          <button type="submit" class="btn btn-success w-100">Confirm Payment</button>
+          <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-secondary w-100 mt-2">Pay Later</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

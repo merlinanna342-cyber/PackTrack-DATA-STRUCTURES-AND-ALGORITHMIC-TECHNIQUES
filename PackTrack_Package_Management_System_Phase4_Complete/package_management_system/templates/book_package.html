@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Book a Shipment | PackTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">New delivery</div>
+    <h1>Book a shipment</h1>
+    <p>Tell us where it is going. We'll prepare a tracking number and shipping estimate.</p>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <form method="POST">
+        <h2 class="card-title mb-3">Recipient details</h2>
+        <div class="mb-3">
+          <label class="form-label">Recipient name</label>
+          <input type="text" name="receiver_name" class="form-control" autocomplete="name" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Delivery address</label>
+          <textarea name="receiver_address" class="form-control" rows="3" autocomplete="street-address" required></textarea>
+        </div>
+        <h2 class="card-title mb-3">Package details</h2>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Package type</label>
+            <select name="category" class="form-select">
+              {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Service level</label>
+            <select name="priority" class="form-select">
+              {% for p in priorities %}<option value="{{ p }}">{{ p }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Weight (kg)</label>
+            <input type="number" step="0.1" min="0.1" name="weight" class="form-control" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Declared value (Rs.)</label>
+            <input type="number" step="1" min="1" name="value" class="form-control" required>
+          </div>
+        </div>
+        <h2 class="card-title mb-3">Delivery route</h2>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Pickup facility</label>
+            <select name="source_warehouse" class="form-select">
+              {% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }} ({{ w.location }})</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Destination facility</label>
+            <select name="dest_warehouse" class="form-select">
+              {% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }} ({{ w.location }})</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Confirm shipment booking</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4">
+      <div class="eyebrow">Shipping estimate</div>
+      <h2 class="card-title">Transparent pricing</h2>
+      <p class="muted-copy mb-0">Your estimate is based on parcel weight and the distance between facilities. The final amount and your tracking number will be shown after booking.</p>
+    </div>
+    <div class="card p-4 mt-3">
+      <div class="eyebrow">What happens next</div>
+      <p class="muted-copy mb-0">Once booked, your shipment appears in your account. Use its tracking number to follow pickup, transit, and delivery updates.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

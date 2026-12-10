@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}My Shipments | PackTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">Your delivery space</div>
+    <h1>My shipments</h1>
+    <p>See your recent bookings and follow each parcel's progress.</p>
+  </div>
+  <a href="{{ url_for('book_package') }}" class="btn btn-primary">Book a shipment</a>
+</div>
+
+<div class="card overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Tracking number</th><th>Recipient</th><th>Package type</th><th>Weight</th><th>Service</th><th>Shipping cost</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for p in packages %}
+        <tr>
+          <td><span class="tracking-code">{{ p.tracking_no }}</span></td>
+          <td>{{ p.receiver_name }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.weight }} kg</td>
+          <td>{{ p.priority }}</td>
+          <td>Rs. {{ "%.2f"|format(p.cost) }}</td>
+          <td><span class="badge-status">{{ p.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="empty-state">
+            <div class="fw-bold text-dark mb-1">No shipments yet</div>
+            Book your first parcel and its tracking details will appear here.
+            <div class="mt-3"><a href="{{ url_for('book_package') }}" class="btn btn-primary btn-sm">Book your first shipment</a></div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

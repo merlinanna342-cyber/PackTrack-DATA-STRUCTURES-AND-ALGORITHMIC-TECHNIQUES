@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Restore Shipment Status | PackTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">Status correction</div>
+    <h1>Restore a shipment status</h1>
+    <p>Review recent status changes and reverse the latest update if it was entered by mistake.</p>
+  </div>
+  <form method="POST">
+    <button class="btn btn-outline-primary" {% if not stack_items %}disabled{% endif %}>Restore latest update</button>
+  </form>
+</div>
+
+<div class="card overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Recent change</th><th>Shipment reference</th><th>Status to restore</th></tr></thead>
+      <tbody>
+      {% for item in stack_items %}
+      <tr><td>{{ loop.index }}</td><td>Shipment #{{ item.package_id }}</td><td><span class="badge-status">{{ item.prev_status }}</span></td></tr>
+      {% else %}
+      <tr><td colspan="3" class="empty-state">There are no recent status updates to restore.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}PackTrack Logistics{% endblock %}
+{% block content %}
+<div class="hero-section">
+  <div class="hero-copy">
+    <span class="hero-kicker">Package control center</span>
+    <h1>Track packages, manage hubs, and keep deliveries moving.</h1>
+    <p>PackTrack helps couriers, warehouse teams, and customers track shipment activity from booking to final delivery with clear operational visibility.</p>
+    {% if not session.get('user_id') %}
+    <div class="hero-actions">
+      <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">Get Started</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+    </div>
+    {% endif %}
+    <div class="hero-metrics">
+      <div class="mini-stat">
+        <strong>📦</strong>
+        <span>Parcel intake</span>
+      </div>
+      <div class="mini-stat">
+        <strong>🚚</strong>
+        <span>Dispatch status</span>
+      </div>
+      <div class="mini-stat">
+        <strong>🏬</strong>
+        <span>Warehouse flow</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="ops-panel">
+      <div class="panel-header">
+        <span>Operations board</span>
+        <span class="panel-status">Live</span>
+      </div>
+      <div class="panel-list">
+        <div class="panel-item">
+          <span class="panel-emoji">📦</span>
+          <div>
+            <strong>Booked today</strong>
+            <small>48 shipments</small>
+          </div>
+        </div>
+        <div class="panel-item">
+          <span class="panel-emoji">🚚</span>
+          <div>
+            <strong>In transit</strong>
+            <small>21 vehicles active</small>
+          </div>
+        </div>
+        <div class="panel-item">
+          <span class="panel-emoji">📍</span>
+          <div>
+            <strong>Route coverage</strong>
+            <small>6 hubs connected</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trusted-bar">
+  <span>Core logistics flow</span>
+  <div class="trusted-tags">
+    <span>📦 Booking</span>
+    <span>🚚 Dispatch</span>
+    <span>🏬 Warehouses</span>
+    <span>📍 Tracking</span>
+  </div>
+</div>
+
+<div class="section-heading">
+  <h3>What PackTrack handles</h3>
+</div>
+
+<div class="feature-grid">
+  <div class="feature-card">
+    <div class="feature-icon">📦</div>
+    <h5>Package booking</h5>
+    <p>Create shipment records, assign destinations, and capture delivery cost details before dispatch.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🧭</div>
+    <h5>Route planning</h5>
+    <p>Map warehouse connections and find the best route for movement between pickup and destination nodes.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🚚</div>
+    <h5>Dispatch control</h5>
+    <p>Prioritize packages for pickup, monitor outgoing vans, and update status as parcels leave the hub.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">📊</div>
+    <h5>Load optimization</h5>
+    <p>Plan truck capacity, reduce empty space, and maximize delivery value using practical logistics logic.</p>
+  </div>
+</div>
+
+<div class="showcase-panel">
+  <div class="showcase-copy">
+    <span class="hero-kicker dark">Operations snapshot</span>
+    <h3>Clear visibility for every mile.</h3>
+    <p>PackTrack connects warehouse teams, dispatchers, and customers into one operational flow so every package can be tracked, updated, and completed with less confusion.</p>
+  </div>
+  <div class="showcase-metrics">
+    <div class="mini-metric">
+      <span>📦</span>
+      <div>
+        <strong>1,200</strong>
+        <small>Packages scheduled</small>
+      </div>
+    </div>
+    <div class="mini-metric">
+      <span>🚚</span>
+      <div>
+        <strong>320</strong>
+        <small>Routes monitored</small>
+      </div>
+    </div>
+    <div class="mini-metric">
+      <span>✅</span>
+      <div>
+        <strong>99.2%</strong>
+        <small>Delivery accuracy</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-heading mt-4">
+  <h3>Typical workflow</h3>
+</div>
+
+<div class="metric-grid">
+  <div class="metric-card">
+    <strong>01</strong>
+    <p>Receive a parcel request and create a tracking record.</p>
+  </div>
+  <div class="metric-card">
+    <strong>02</strong>
+    <p>Assign a warehouse route and prepare the shipment for dispatch.</p>
+  </div>
+  <div class="metric-card">
+    <strong>03</strong>
+    <p>Update delivery stages as it moves through transit and final delivery.</p>
+  </div>
+  <div class="metric-card">
+    <strong>04</strong>
+    <p>Notify customers and keep operations teams aligned on the latest status.</p>
+  </div>
+</div>
+{% endblock %}

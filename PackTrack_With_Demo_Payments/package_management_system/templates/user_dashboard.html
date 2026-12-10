@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}My Packages{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4>My Packages</h4>
+  <a href="{{ url_for('book_package') }}" class="btn btn-dark">+ Book New Package</a>
+</div>
+
+<p class="text-muted small">List rebuilt from a <b>Linked List</b> traversal (Phase 1) on every page load.</p>
+
+<div class="card p-3">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr>
+      <th>Tracking No</th><th>Receiver</th><th>Category</th><th>Weight (kg)</th>
+      <th>Priority</th><th>Cost</th><th>Delivery Status</th><th>Payment</th>
+    </tr></thead>
+    <tbody>
+      {% for p in packages %}
+      <tr>
+        <td><b>{{ p.tracking_no }}</b></td>
+        <td>{{ p.receiver_name }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.weight }}</td>
+        <td>{{ p.priority }}</td>
+        <td>Rs. {{ "%.2f"|format(p.cost) }}</td>
+        <td><span class="badge bg-info badge-status">{{ p.status }}</span></td>
+        <td>
+          {% if p.payment_status %}
+            <span class="badge {{ 'bg-success' if p.payment_status == 'Demo Successful' else 'bg-warning text-dark' }}">{{ p.payment_status }}</span>
+          {% else %}
+            <a class="btn btn-sm btn-outline-success" href="{{ url_for('make_payment', package_id=p.id) }}">Pay Now</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="text-center text-muted">No packages booked yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

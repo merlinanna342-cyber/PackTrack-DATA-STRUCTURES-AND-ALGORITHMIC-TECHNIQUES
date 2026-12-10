@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<h4 class="mb-3">Category overview</h4>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Order by category</h6>
+      <p class="mb-0">{{ inorder|join(' → ') }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Priority order</h6>
+      <p class="mb-0">{{ preorder|join(' → ') }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Delivery sequence</h6>
+      <p class="mb-0">{{ postorder|join(' → ') }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

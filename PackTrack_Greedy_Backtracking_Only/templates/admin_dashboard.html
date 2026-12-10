@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h4 class="mb-4">Admin Dashboard</h4>
+<div class="row g-4">
+  <div class="col-md-3">
+    <div class="card stat-card"><h2>{{ total_packages }}</h2><p class="text-muted mb-0">Total Packages</p></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card"><h2>{{ total_users }}</h2><p class="text-muted mb-0">Registered Users</p></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card"><h2>{{ total_warehouses }}</h2><p class="text-muted mb-0">Warehouses</p></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card"><h2>{{ pending }}</h2><p class="text-muted mb-0">In Progress</p></div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Operations</h6>
+      <a href="{{ url_for('dispatch_queue') }}" class="btn btn-outline-dark btn-sm w-100 mb-2">Dispatch Board</a>
+      <a href="{{ url_for('undo_status') }}" class="btn btn-outline-dark btn-sm w-100">Status Reversal Log</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Warehouse Setup</h6>
+      <a href="{{ url_for('categories') }}" class="btn btn-outline-dark btn-sm w-100 mb-2">Package Categories</a>
+      <a href="{{ url_for('route_finder') }}" class="btn btn-outline-dark btn-sm w-100">Route Planner</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Delivery Planning</h6>
+      <a href="{{ url_for('admin_packages') }}" class="btn btn-outline-dark btn-sm w-100 mb-2">Package Search &amp; Sort</a>
+      <a href="{{ url_for('truck_loading') }}" class="btn btn-outline-dark btn-sm w-100 mb-2">Load Planning</a>
+      <a href="{{ url_for('greedy_dispatch_page') }}" class="btn btn-outline-dark btn-sm w-100 mb-2">Priority Dispatch</a>
+      <a href="{{ url_for('backtracking_page') }}" class="btn btn-outline-dark btn-sm w-100">Capacity Planning</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

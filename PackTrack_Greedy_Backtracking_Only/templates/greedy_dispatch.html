@@ -1,0 +1,73 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Priority Dispatch | PackTrack{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Priority Dispatch</h2>
+
+    <p>
+        This dispatch board arranges packages according to urgency.
+        High-priority shipments are sent first, followed by
+        medium and low-priority deliveries.
+    </p>
+
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="btn btn-secondary mb-3">
+        Back to Dashboard
+    </a>
+
+    <div class="card p-3">
+
+        {% if packages %}
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Dispatch Order</th>
+                        <th>Tracking Number</th>
+                        <th>Receiver</th>
+                        <th>Priority</th>
+                        <th>Weight (kg)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for p in packages %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ p.tracking_no }}</td>
+                        <td>{{ p.receiver_name }}</td>
+                        <td>{{ p.priority }}</td>
+                        <td>{{ p.weight }}</td>
+                        <td>{{ p.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <p>No packages are currently available for dispatch.</p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="alert alert-info mt-3">
+        <strong>Dispatch logic:</strong> Priority-based planning<br>
+        <strong>Purpose:</strong> Sends the most urgent packages first.
+    </div>
+
+</div>
+
+{% endblock %}
+```

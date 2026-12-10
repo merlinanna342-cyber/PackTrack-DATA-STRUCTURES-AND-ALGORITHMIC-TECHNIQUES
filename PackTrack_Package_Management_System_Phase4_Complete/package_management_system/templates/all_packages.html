@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Shipment Management | PackTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">Shipment operations</div>
+    <h1>All shipments</h1>
+    <p>Review delivery details and keep each shipment's status up to date.</p>
+  </div>
+</div>
+
+<div class="card p-3 mb-3">
+  <form method="GET" class="row g-2 align-items-center">
+    <div class="col-sm-6 col-md-4">
+      <label class="form-label mb-1" for="sort_by">Sort shipments</label>
+      <select id="sort_by" name="sort_by" class="form-select" onchange="this.form.submit()">
+        <option value="created_at" {% if sort_by=='created_at' %}selected{% endif %}>Most recently booked</option>
+        <option value="weight" {% if sort_by=='weight' %}selected{% endif %}>Parcel weight</option>
+        <option value="value" {% if sort_by=='value' %}selected{% endif %}>Declared value</option>
+      </select>
+    </div>
+  </form>
+</div>
+
+<div class="card overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Tracking number</th><th>Recipient</th><th>Weight</th><th>Declared value</th><th>Service</th><th>Status</th><th>Update status</th></tr></thead>
+      <tbody>
+      {% for p in packages %}
+      <tr>
+        <td><span class="tracking-code">{{ p.tracking_no }}</span></td>
+        <td>{{ p.receiver_name }}</td>
+        <td>{{ p.weight }} kg</td>
+        <td>Rs. {{ "%.0f"|format(p.value) }}</td>
+        <td>{{ p.priority }}</td>
+        <td><span class="badge-status">{{ p.status }}</span></td>
+        <td>
+          <form method="POST" action="{{ url_for('update_status', package_id=p.id) }}" class="d-flex gap-1">
+            <select name="status" class="form-select form-select-sm" aria-label="New shipment status">
+              {% for s in ['Booked','Picked Up','In Transit','At Hub','Out for Delivery','Delivered'] %}
+              <option value="{{ s }}" {% if p.status==s %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+            <button class="btn btn-sm btn-dark">Save</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="empty-state">No shipments have been booked yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

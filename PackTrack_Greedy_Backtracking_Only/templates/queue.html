@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dispatch Board{% endblock %}
+{% block content %}
+<h4 class="mb-3">Pickup queue</h4>
+<p class="text-muted small">Booked shipments waiting for the next dispatch run, ordered by arrival time.</p>
+
+<form method="POST" class="mb-3">
+  <button class="btn btn-dark">Dispatch next shipment</button>
+</form>
+
+<div class="card p-3">
+<table class="table table-sm mb-0">
+<thead><tr><th>#</th><th>Tracking No</th><th>Receiver</th><th>Booked At</th></tr></thead>
+<tbody>
+{% for p in queue_items %}
+<tr><td>{{ loop.index }}</td><td>{{ p.tracking_no }}</td><td>{{ p.receiver_name }}</td><td>{{ p.created_at }}</td></tr>
+{% else %}
+<tr><td colspan="4" class="text-center text-muted">Queue is empty.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

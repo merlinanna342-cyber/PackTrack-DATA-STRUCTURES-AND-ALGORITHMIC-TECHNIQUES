@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}My Packages{% endblock %}
+{% block content %}
+<div class="section-heading mb-3">
+  <div>
+    <span class="hero-kicker" style="background: rgba(15,23,42,0.05); color: var(--packtrack-primary); border-color: rgba(15,23,42,0.08);">Customer portal</span>
+    <h3 class="mt-3">My shipments</h3>
+    <p class="dashboard-subtitle">Welcome back, {{ session.get('full_name', 'there') }}. Here is the latest activity on your deliveries.</p>
+  </div>
+  <a href="{{ url_for('book_package') }}" class="btn btn-dark">+ Book New Package</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="card stat-card shipment-stat">
+      <span class="shipment-stat-icon">📦</span>
+      <h2>{{ packages|length }}</h2>
+      <p>Total shipments</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card stat-card shipment-stat">
+      <span class="shipment-stat-icon">🧾</span>
+      <h2>{{ packages|selectattr('status','equalto','Booked')|list|length }}</h2>
+      <p>Awaiting pickup</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card stat-card shipment-stat">
+      <span class="shipment-stat-icon">🚚</span>
+      <h2>{{ packages|length - packages|selectattr('status','equalto','Booked')|list|length - packages|selectattr('status','equalto','Delivered')|list|length }}</h2>
+      <p>On the way</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card stat-card shipment-stat">
+      <span class="shipment-stat-icon">✅</span>
+      <h2>{{ packages|selectattr('status','equalto','Delivered')|list|length }}</h2>
+      <p>Delivered</p>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-tools mb-4">
+  <a class="dashboard-tool" href="{{ url_for('book_package') }}">
+    <span class="dashboard-tool-icon">📦</span>
+    <span><strong>Send a package</strong><small>Book a new delivery</small></span>
+    <span class="dashboard-tool-arrow">→</span>
+  </a>
+  <a class="dashboard-tool" href="{{ url_for('track_package') }}">
+    <span class="dashboard-tool-icon">📍</span>
+    <span><strong>Track a shipment</strong><small>Check its latest status</small></span>
+    <span class="dashboard-tool-arrow">→</span>
+  </a>
+</div>
+
+<div class="shipment-progress-panel mb-4">
+  <div>
+    <span class="hero-kicker" style="background: rgba(15,23,42,0.05); color: var(--packtrack-primary); border-color: rgba(15,23,42,0.08);">Delivery journey</span>
+    <h5 class="mt-3 mb-0">From booking to your recipient</h5>
+  </div>
+  <div class="shipment-steps">
+    <div><span>1</span><strong>Booked</strong></div>
+    <i></i>
+    <div><span>2</span><strong>Picked up</strong></div>
+    <i></i>
+    <div><span>3</span><strong>In transit</strong></div>
+    <i></i>
+    <div><span>4</span><strong>Delivered</strong></div>
+  </div>
+</div>
+
+<div class="section-heading shipment-list-heading">
+  <div>
+    <h4>Recent shipments</h4>
+    <p class="dashboard-subtitle mb-0">Review package details and the latest recorded status.</p>
+  </div>
+</div>
+
+<div class="card p-3">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+    <thead><tr>
+      <th>Tracking No</th><th>Receiver</th><th>Category</th><th>Weight (kg)</th>
+      <th>Priority</th><th>Cost</th><th>Status</th>
+    </tr></thead>
+    <tbody>
+      {% for p in packages %}
+      <tr>
+        <td><b>{{ p.tracking_no }}</b></td>
+        <td>{{ p.receiver_name }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.weight }}</td>
+        <td>{{ p.priority }}</td>
+        <td>Rs. {{ "%.2f"|format(p.cost) }}</td>
+        <td><span class="badge bg-info badge-status">{{ p.status }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="text-center text-muted empty-shipments">
+        <span>📦</span>
+        <strong>No shipments yet</strong>
+        <small>Your package bookings will appear here.</small>
+        <a href="{{ url_for('book_package') }}" class="btn btn-dark btn-sm mt-2">Book your first package</a>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

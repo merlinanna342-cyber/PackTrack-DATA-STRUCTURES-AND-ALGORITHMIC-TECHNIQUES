@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}PackTrack - Package Management System{% endblock %}
+{% block content %}
+<div class="hero mb-5">
+  <div class="hero-copy">
+    <span class="eyebrow">Reliable delivery, clearly tracked</span>
+    <h1 class="display-5 fw-bold">Every parcel has a story. Know where yours is.</h1>
+    <p class="lead">Book, route, and follow packages from one calm, connected workspace.</p>
+  </div>
+  {% if not session.get('user_id') %}
+  <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-2">Get Started</a>
+  <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+  {% endif %}
+</div>
+
+<div class="row g-4 feature-grid">
+  <div class="col-md-4"><div class="feature-card"><span class="feature-number">01</span><h5>📦 Book in minutes</h5><p>Capture the essentials, compare routes, and get a clear delivery price instantly.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><span class="feature-number">02</span><h5>🗺️ Track without guesswork</h5><p>See the latest status and full movement history for every package in real time.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><span class="feature-number">03</span><h5>📱 Stay in the loop</h5><p>Receive package updates by SMS when your phone is connected for complete visibility.</p></div></div>
+</div>
+
+<div class="row g-4 mt-5 mb-5">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100 p-4">
+      <h4 class="mb-3">Why choose PackTrack?</h4>
+      <ul class="list-unstyled">
+        <li class="mb-3"><span class="badge bg-success me-2">✓</span> <strong>Real-time Tracking</strong> — Know your package location at all times</li>
+        <li class="mb-3"><span class="badge bg-success me-2">✓</span> <strong>Secure Network</strong> — Multiple warehouse hubs across key regions</li>
+        <li class="mb-3"><span class="badge bg-success me-2">✓</span> <strong>Expert Routing</strong> — Optimized delivery paths for faster arrivals</li>
+        <li class="mb-3"><span class="badge bg-success me-2">✓</span> <strong>SMS Updates</strong> — Stay informed with direct phone notifications</li>
+        <li class="mb-3"><span class="badge bg-success me-2">✓</span> <strong>Competitive Pricing</strong> — Transparent rates with no hidden charges</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100 p-4 bg-light">
+      <h4 class="mb-3">Key Statistics</h4>
+      <div class="row g-3">
+        <div class="col-6">
+          <div class="text-center">
+            <h3 class="text-primary fw-bold">50K+</h3>
+            <p class="text-muted small">Packages Delivered</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="text-center">
+            <h3 class="text-primary fw-bold">5</h3>
+            <p class="text-muted small">Major Hubs</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="text-center">
+            <h3 class="text-primary fw-bold">99.5%</h3>
+            <p class="text-muted small">Delivery Success</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="text-center">
+            <h3 class="text-primary fw-bold">24/7</h3>
+            <p class="text-muted small">Customer Support</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm p-4 h-100">
+      <h5 class="mb-3">🌐 Service Coverage</h5>
+      <p class="text-muted small mb-3">We operate across major logistics hubs with optimized routing:</p>
+      <ul class="list-unstyled small">
+        <li class="mb-2">✈️ <strong>Bengaluru</strong> — Central Hub</li>
+        <li class="mb-2">📍 <strong>Kolar</strong> — Eastern Route</li>
+        <li class="mb-2">🚗 <strong>Chennai</strong> — Southern Express</li>
+        <li class="mb-2">🛣️ <strong>Hyderabad</strong> — Northern Link</li>
+        <li class="mb-2">📦 <strong>Mysuru</strong> — Regional Depot</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm p-4 h-100">
+      <h5 class="mb-3">📊 What We Ship</h5>
+      <p class="text-muted small mb-3">Specialized handling for diverse package types:</p>
+      <ul class="list-unstyled small">
+        <li class="mb-2">📱 <strong>Tech & Electronics</strong> — Insured handling</li>
+        <li class="mb-2">👕 <strong>Fashion & Textiles</strong> — Climate controlled</li>
+        <li class="mb-2">📄 <strong>Documents & Files</strong> — Secure courier</li>
+        <li class="mb-2">🎁 <strong>Miscellaneous</strong> — Standard service</li>
+        <li class="mb-2">⚡ <strong>Express Options</strong> — Priority delivery</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm p-4 h-100">
+      <h5 class="mb-3">🔒 Security & Compliance</h5>
+      <p class="text-muted small mb-3">Enterprise-grade protection for your shipments:</p>
+      <ul class="list-unstyled small">
+        <li class="mb-2">🔐 <strong>End-to-End Encryption</strong> — Data protection</li>
+        <li class="mb-2">✅ <strong>Full Audit Trail</strong> — Complete transparency</li>
+        <li class="mb-2">🛡️ <strong>Insurance Options</strong> — Value protection</li>
+        <li class="mb-2">📋 <strong>Compliance Ready</strong> — Regulatory adherence</li>
+        <li class="mb-2">🔔 <strong>Exception Management</strong> — Real-time alerts</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-lg-12">
+    <div class="card border-0 shadow-sm p-4">
+      <h4 class="mb-4">⚙️ How PackTrack Works</h4>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="d-flex mb-3">
+            <div class="badge bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; font-weight: bold;">1</div>
+            <div>
+              <h6 class="mb-1">📋 Book Your Shipment</h6>
+              <p class="text-muted small mb-0">Enter package details, select category & priority level, and get instant pricing</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex mb-3">
+            <div class="badge bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; font-weight: bold;">2</div>
+            <div>
+              <h6 class="mb-1">🗺️ Optimal Routing</h6>
+              <p class="text-muted small mb-0">AI-powered system calculates shortest route between warehouse hubs</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex mb-3">
+            <div class="badge bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; font-weight: bold;">3</div>
+            <div>
+              <h6 class="mb-1">📦 Pickup & Dispatch</h6>
+              <p class="text-muted small mb-0">Packages collected from source warehouse and dispatched for transit</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex mb-3">
+            <div class="badge bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; font-weight: bold;">4</div>
+            <div>
+              <h6 class="mb-1">📱 Live Updates</h6>
+              <p class="text-muted small mb-0">Track progress in real-time with SMS notifications at every milestone</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm p-4">
+      <h5 class="mb-3">💡 Advanced Features</h5>
+      <ul class="list-unstyled">
+        <li class="mb-2"><span class="badge bg-info me-2">API</span> <strong>REST API Integration</strong> — Connect your systems seamlessly</li>
+        <li class="mb-2"><span class="badge bg-info me-2">BULK</span> <strong>Batch Processing</strong> — Upload multiple shipments at once</li>
+        <li class="mb-2"><span class="badge bg-info me-2">ADMIN</span> <strong>Admin Dashboard</strong> — Manage operations centrally</li>
+        <li class="mb-2"><span class="badge bg-info me-2">REPORTS</span> <strong>Analytics & Reports</strong> — Performance insights</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm p-4 bg-light">
+      <h5 class="mb-3">📞 Support & Resources</h5>
+      <p class="text-muted small mb-3">We're here to help you succeed:</p>
+      <ul class="list-unstyled small">
+        <li class="mb-2">💬 <strong>24/7 Support</strong> — Multi-channel assistance</li>
+        <li class="mb-2">📚 <strong>API Documentation</strong> — Complete developer guides</li>
+        <li class="mb-2">🎓 <strong>Training Programs</strong> — Onboarding & best practices</li>
+        <li class="mb-2">🐛 <strong>Issue Resolution</strong> — Quick turnaround SLA</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="my-5">
+<footer class="text-center py-4">
+  <p class="text-muted mb-2">PackTrack &mdash; Enterprise Package Delivery Since 2020</p>
+  <p class="text-muted small">Powering logistics for businesses across India with reliability and innovation</p>
+</footer>
+{% endblock %}

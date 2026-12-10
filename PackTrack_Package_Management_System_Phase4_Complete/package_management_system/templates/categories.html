@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Service Types | PackTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">Catalog management</div>
+    <h1>Package service types</h1>
+    <p>Review the package categories currently supported by the delivery service.</p>
+  </div>
+</div>
+<div class="row g-3">
+  {% for category in inorder %}
+  <div class="col-sm-6 col-lg-4">
+    <div class="card feature-card">
+      <span class="feature-icon">PK</span>
+      <h2 class="card-title">{{ category }}</h2>
+      <p class="mb-0">Available for selection when customers book a shipment.</p>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12"><div class="card empty-state">No package types are available.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

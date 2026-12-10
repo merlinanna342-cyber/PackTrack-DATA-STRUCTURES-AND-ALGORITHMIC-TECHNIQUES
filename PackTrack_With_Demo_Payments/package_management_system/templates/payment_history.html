@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Payment History | PackTrack{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h3 class="mb-1">Payment History</h3><p class="text-muted mb-0">Your PackTrack demo payment records.</p></div>
+  <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-dark">My Packages</a>
+</div>
+<div class="alert alert-info small">All records shown here are simulated project transactions. No real money is processed.</div>
+<div class="card shadow-sm border-0 p-3">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Tracking No.</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Status</th><th>Date</th><th>Receipt</th></tr></thead>
+      <tbody>
+        {% for p in payments %}
+        <tr>
+          <td><strong>{{ p.tracking_no }}</strong></td>
+          <td>Rs. {{ "%.2f"|format(p.amount) }}</td>
+          <td>{{ p.payment_method }}</td>
+          <td>{{ p.transaction_id }}</td>
+          <td><span class="badge {{ 'bg-success' if p.payment_status == 'Demo Successful' else 'bg-warning text-dark' }}">{{ p.payment_status }}</span></td>
+          <td>{{ p.payment_date }}</td>
+          <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('payment_success', payment_id=p.id) }}">View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No payment records yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

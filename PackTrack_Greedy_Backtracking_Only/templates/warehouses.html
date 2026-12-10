@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Warehouses{% endblock %}
+{% block content %}
+<h4 class="mb-3">Warehouse Network</h4>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card p-3 mb-3">
+      <h6>Add Warehouse</h6>
+      <form method="POST" action="{{ url_for('warehouses') }}">
+        <input type="text" name="name" class="form-control mb-2" placeholder="Warehouse Name" required>
+        <input type="text" name="location" class="form-control mb-2" placeholder="Location" required>
+        <button class="btn btn-dark w-100">Add</button>
+      </form>
+    </div>
+
+    <div class="card p-3">
+      <h6>Add Route Link</h6>
+      <form method="POST" action="{{ url_for('add_link') }}">
+        <select name="from_warehouse" class="form-select mb-2">
+          {% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }}</option>{% endfor %}
+        </select>
+        <select name="to_warehouse" class="form-select mb-2">
+          {% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }}</option>{% endfor %}
+        </select>
+        <input type="number" name="distance" class="form-control mb-2" placeholder="Distance (km)" required>
+        <button class="btn btn-dark w-100">Link</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card p-3 mb-3">
+      <h6>Warehouses</h6>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>ID</th><th>Name</th><th>Location</th></tr></thead>
+        <tbody>
+        {% for w in warehouses %}
+        <tr><td>{{ w.id }}</td><td>{{ w.name }}</td><td>{{ w.location }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="card p-3">
+      <h6>Route Links</h6>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>From</th><th>To</th><th>Distance (km)</th></tr></thead>
+        <tbody>
+        {% for l in links %}
+        <tr><td>{{ l.from_name }}</td><td>{{ l.to_name }}</td><td>{{ l.distance }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

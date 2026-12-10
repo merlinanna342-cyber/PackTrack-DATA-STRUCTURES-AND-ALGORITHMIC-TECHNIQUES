@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Route Finder{% endblock %}
+{% block content %}
+<h4 class="mb-3">Warehouse Route Finder (Graph Traversal)</h4>
+
+<div class="card p-3 mb-4">
+  <form method="POST" class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label">Source Warehouse</label>
+      <select name="source" class="form-select">
+        {% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Destination Warehouse</label>
+      <select name="dest" class="form-select">
+        {% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Algorithm</label>
+      <select name="algo" class="form-select">
+        <option value="bfs">BFS</option>
+        <option value="dfs">DFS</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-dark w-100">Find Route</button>
+    </div>
+  </form>
+</div>
+
+{% if path %}
+<div class="alert alert-success">
+  <b>{{ algo|upper }} Route:</b> {{ path|join(' → ') }}
+</div>
+{% endif %}
+{% endblock %}

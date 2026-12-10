@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}My Packages - PackTrack{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+    <div>
+      <h3 class="mb-1">📦 My Packages</h3>
+      <p class="text-muted small">Track your shipments, view status updates, and manage deliveries</p>
+    </div>
+    <a href="{{ url_for('book_package') }}" class="btn btn-primary btn-lg">+ Book New Package</a>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3" style="border-top: 3px solid #007bff;">
+      <h4 class="text-primary fw-bold mb-1">{{ total_packages|default(0) }}</h4>
+      <p class="text-muted small mb-0">Total Shipments</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3" style="border-top: 3px solid #ffc107;">
+      <h4 class="text-warning fw-bold mb-1">{{ pending|default(0) }}</h4>
+      <p class="text-muted small mb-0">In Transit</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3" style="border-top: 3px solid #28a745;">
+      <h4 class="text-success fw-bold mb-1">{{ delivered|default(0) }}</h4>
+      <p class="text-muted small mb-0">Delivered</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3" style="border-top: 3px solid #17a2b8;">
+      <h4 class="text-info fw-bold mb-1">{{ high_priority|default(0) }}</h4>
+      <p class="text-muted small mb-0">High Priority</p>
+    </div>
+  </div>
+</div>
+
+{% if packages %}
+<div class="card border-0 shadow-sm p-4">
+  <h5 class="mb-4">📋 Recent Packages</h5>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Tracking No</th>
+          <th>Receiver</th>
+          <th>Category</th>
+          <th>Weight</th>
+          <th>Priority</th>
+          <th>Cost</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in packages %}
+        <tr>
+          <td><a href="{{ url_for('track_package') }}" class="fw-bold text-decoration-none">{{ p.tracking_no }}</a></td>
+          <td>{{ p.receiver_name }}</td>
+          <td><span class="badge bg-light text-dark">{{ p.category }}</span></td>
+          <td>{{ p.weight }} kg</td>
+          <td>
+            {% if p.priority == 'High' %}
+              <span class="badge bg-danger">🔴 {{ p.priority }}</span>
+            {% elif p.priority == 'Medium' %}
+              <span class="badge bg-warning">🟡 {{ p.priority }}</span>
+            {% else %}
+              <span class="badge bg-success">🟢 {{ p.priority }}</span>
+            {% endif %}
+          </td>
+          <td><strong>Rs. {{ "%.0f"|format(p.cost) }}</strong></td>
+          <td>
+            {% if p.status == 'Delivered' %}
+              <span class="badge bg-success">✓ Delivered</span>
+            {% elif p.status == 'Out for Delivery' %}
+              <span class="badge bg-info">📦 Out for Delivery</span>
+            {% elif p.status == 'In Transit' %}
+              <span class="badge bg-primary">🚚 In Transit</span>
+            {% elif p.status == 'At Hub' %}
+              <span class="badge bg-info">📍 At Hub</span>
+            {% else %}
+              <span class="badge bg-warning">⏳ {{ p.status }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="card border-0 shadow-sm p-5 text-center">
+  <h5 class="text-muted mb-2">No packages booked yet</h5>
+  <p class="text-muted small mb-3">Start by booking your first package to see tracking information here</p>
+  <a href="{{ url_for('book_package') }}" class="btn btn-primary">Book Your First Package</a>
+</div>
+{% endif %}
+{% endblock %}

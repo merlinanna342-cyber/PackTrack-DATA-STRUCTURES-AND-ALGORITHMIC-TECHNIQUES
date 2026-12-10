@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Route Planner | PackTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">Delivery network</div>
+    <h1>Route planner</h1>
+    <p>Find a connected facility route for moving shipments through your network.</p>
+  </div>
+</div>
+
+<div class="card p-4 mb-4">
+  <form method="POST" class="row g-3 align-items-end">
+    <div class="col-md-5">
+      <label class="form-label" for="source">From facility</label>
+      <select id="source" name="source" class="form-select" required>
+        {% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }} &middot; {{ w.location }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-5">
+      <label class="form-label" for="dest">To facility</label>
+      <select id="dest" name="dest" class="form-select" required>
+        {% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }} &middot; {{ w.location }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-primary w-100" {% if not warehouses %}disabled{% endif %}>Find route</button></div>
+  </form>
+</div>
+
+{% if path %}
+<div class="card p-4">
+  <div class="eyebrow">Suggested connection</div>
+  <h2 class="card-title mb-3">Facility route</h2>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    {% for stop in path %}
+      {% if not loop.first %}<span class="text-secondary">&rarr;</span>{% endif %}
+      <span class="badge-status px-3 py-2">{{ stop }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

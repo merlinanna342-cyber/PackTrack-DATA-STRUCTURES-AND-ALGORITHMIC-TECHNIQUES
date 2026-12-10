@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Track Package{% endblock %}
+{% block content %}
+<h4 class="mb-3">Track a shipment</h4>
+
+<div class="card p-3 mb-4">
+  <form method="POST" class="row g-2 align-items-end">
+    <div class="col-md-5">
+      <label class="form-label">Tracking Number</label>
+      <input type="text" name="tracking_no" class="form-control" placeholder="e.g. PKT123456" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Lookup mode</label>
+      <select name="method" class="form-select">
+        <option value="bst">Shipment index</option>
+        <option value="binary">Fast lookup</option>
+        <option value="linear">Full scan</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <button type="submit" class="btn btn-dark w-100">Track</button>
+    </div>
+  </form>
+</div>
+
+{% if comparisons is not none %}
+<p class="text-muted small">Lookup method: <b>{{ method }}</b> — comparisons made: <b>{{ comparisons }}</b></p>
+{% endif %}
+
+{% if result %}
+<div class="card p-3 mb-4">
+  <h5>{{ result.tracking_no }} — <span class="badge bg-info">{{ result.status }}</span></h5>
+  <p class="mb-1"><b>Receiver:</b> {{ result.receiver_name }}, {{ result.receiver_address }}</p>
+  <p class="mb-1"><b>Category:</b> {{ result.category }} | <b>Weight:</b> {{ result.weight }} kg |
+     <b>Priority:</b> {{ result.priority }}</p>
+  <p class="mb-0"><b>Cost:</b> Rs. {{ "%.2f"|format(result.cost) }}</p>
+</div>
+
+<div class="card p-3">
+  <h6>Status history</h6>
+  <ul class="list-group list-group-flush">
+    {% for h in history %}
+    <li class="list-group-item">{{ h.timestamp }} — {{ h.status }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}

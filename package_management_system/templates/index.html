@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}PackTrack - Package Management System{% endblock %}
+{% block content %}
+<div class="hero mb-5">
+  <h1 class="display-6 fw-bold">PackTrack — Package Management System</h1>
+  <p class="lead">A DSA-driven courier &amp; parcel tracking platform built with Flask + SQLite.</p>
+  {% if not session.get('user_id') %}
+  <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-2">Get Started</a>
+  <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+  {% endif %}
+</div>
+
+<div class="row g-4">
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Phase 1 — Linear Structures</h5>
+      <p class="mb-0 text-muted small">Linked list of pending pickups, stack-based cost calculator (postfix), FIFO dispatch queue.</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Phase 2 — Hierarchical &amp; Graph</h5>
+      <p class="mb-0 text-muted small">Category binary tree traversals, BST tracking-number lookup, warehouse graph with BFS/DFS routing.</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Phase 3 — Search &amp; Sort</h5>
+      <p class="mb-0 text-muted small">Linear &amp; binary search, merge sort vs quick sort with live performance comparison.</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Phase 4 — Algorithmic Problem Solving</h5>
+      <p class="mb-0 text-muted small">0/1 Knapsack DP to optimise truck loading by package value under weight capacity.</p>
+    </div>
+  </div>
+</div>
+
+<footer>PackTrack &mdash; DSA Course Project</footer>
+{% endblock %}

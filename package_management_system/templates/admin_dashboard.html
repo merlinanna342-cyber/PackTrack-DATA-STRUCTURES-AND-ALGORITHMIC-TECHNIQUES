@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h4 class="mb-4">Admin Dashboard</h4>
+<div class="row g-4">
+  <div class="col-md-3">
+    <div class="card stat-card"><h2>{{ total_packages }}</h2><p class="text-muted mb-0">Total Packages</p></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card"><h2>{{ total_users }}</h2><p class="text-muted mb-0">Registered Users</p></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card"><h2>{{ total_warehouses }}</h2><p class="text-muted mb-0">Warehouses</p></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card"><h2>{{ pending }}</h2><p class="text-muted mb-0">In Progress</p></div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Phase 1 Tools</h6>
+      <a href="{{ url_for('dispatch_queue') }}" class="btn btn-outline-dark btn-sm w-100 mb-2">Dispatch Queue (FIFO)</a>
+      <a href="{{ url_for('undo_status') }}" class="btn btn-outline-dark btn-sm w-100">Undo Last Status (Stack)</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Phase 2 Tools</h6>
+      <a href="{{ url_for('categories') }}" class="btn btn-outline-dark btn-sm w-100 mb-2">Category Tree Traversals</a>
+      <a href="{{ url_for('route_finder') }}" class="btn btn-outline-dark btn-sm w-100">Warehouse Route Finder (Graph)</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Phase 3 &amp; 4 Tools</h6>
+      <a href="{{ url_for('admin_packages') }}" class="btn btn-outline-dark btn-sm w-100 mb-2">Sort / Search Packages</a>
+      <a href="{{ url_for('truck_loading') }}" class="btn btn-outline-dark btn-sm w-100">Truck Loading Optimizer (DP)</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

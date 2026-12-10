@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}All Packages{% endblock %}
+{% block content %}
+<h4 class="mb-3">All Packages</h4>
+
+<form method="GET" class="row g-2 mb-3">
+  <div class="col-md-3">
+    <select name="sort_by" class="form-select" onchange="this.form.submit()">
+      <option value="created_at" {% if sort_by=='created_at' %}selected{% endif %}>Sort by Date</option>
+      <option value="weight" {% if sort_by=='weight' %}selected{% endif %}>Sort by Weight</option>
+      <option value="value" {% if sort_by=='value' %}selected{% endif %}>Sort by Value</option>
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select name="algo" class="form-select" onchange="this.form.submit()">
+      <option value="merge" {% if algo=='merge' %}selected{% endif %}>Merge Sort</option>
+      <option value="quick" {% if algo=='quick' %}selected{% endif %}>Quick Sort</option>
+    </select>
+  </div>
+</form>
+
+{% if perf %}
+<div class="alert alert-secondary small">
+  Performance on n={{ perf.n }} records — Merge Sort: {{ perf.merge_sort_ms }} ms ({{ perf.merge_sort_complexity }}) |
+  Quick Sort: {{ perf.quick_sort_ms }} ms ({{ perf.quick_sort_complexity }})
+</div>
+{% endif %}
+
+<div class="card p-3">
+<table class="table table-hover align-middle mb-0">
+<thead><tr>
+  <th>Tracking No</th><th>Sender</th><th>Weight</th><th>Value</th><th>Priority</th>
+  <th>Status</th><th>Update Status</th>
+</tr></thead>
+<tbody>
+{% for p in packages %}
+<tr>
+  <td><b>{{ p.tracking_no }}</b></td>
+  <td>{{ p.receiver_name }}</td>
+  <td>{{ p.weight }} kg</td>
+  <td>Rs. {{ "%.0f"|format(p.value) }}</td>
+  <td>{{ p.priority }}</td>
+  <td><span class="badge bg-info">{{ p.status }}</span></td>
+  <td>
+    <form method="POST" action="{{ url_for('update_status', package_id=p.id) }}" class="d-flex gap-1">
+      <select name="status" class="form-select form-select-sm">
+        {% for s in ['Booked','Picked Up','In Transit','At Hub','Out for Delivery','Delivered'] %}
+        <option value="{{ s }}" {% if p.status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-sm btn-dark">Set</button>
+    </form>
+  </td>
+</tr>
+{% else %}
+<tr><td colspan="7" class="text-center text-muted">No packages yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

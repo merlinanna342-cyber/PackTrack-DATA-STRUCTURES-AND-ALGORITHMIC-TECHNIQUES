@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Fleet Planner | PackTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">Fleet operations</div>
+    <h1>Fleet load planner</h1>
+    <p>Build a load plan for pending shipments while staying within the vehicle's weight limit.</p>
+  </div>
+</div>
+
+<div class="card p-4 mb-4">
+  <form method="POST" class="row g-3 align-items-end">
+    <div class="col-md-5">
+      <label class="form-label" for="capacity">Vehicle capacity (kg)</label>
+      <input id="capacity" type="number" step="0.1" name="capacity" class="form-control" value="{{ capacity }}" min="0.1" required>
+    </div>
+    <div class="col-md-3"><button class="btn btn-primary w-100">Create load plan</button></div>
+    <div class="col-md-4"><span class="small text-secondary">{{ pending }} shipments available for planning</span></div>
+  </form>
+</div>
+
+{% if result %}
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-lg-4">
+    <div class="card stat-card"><div class="stat-label">Planned declared value</div><div class="stat-value">Rs. {{ "%.0f"|format(result.best.value) }}</div></div>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card stat-card"><div class="stat-label">Planned vehicle load</div><div class="stat-value">{{ result.best.weight }} <span class="fs-6 fw-semibold">kg</span></div><div class="small text-secondary mt-1">of {{ capacity }} kg capacity</div></div>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card stat-card"><div class="stat-label">Shipments in this plan</div><div class="stat-value">{{ result.best.selected|length }}</div><div class="small text-secondary mt-1">from {{ result.n }} available shipments</div></div>
+  </div>
+</div>
+
+<div class="card overflow-hidden">
+  <div class="p-3"><h2 class="card-title mb-0">Recommended vehicle manifest</h2></div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Tracking number</th><th>Weight</th><th>Declared value</th><th>Load status</th></tr></thead>
+      <tbody>
+      {% for item in result.best.selected %}
+      <tr><td><span class="tracking-code">{{ item.tracking_no }}</span></td><td>{{ item.weight }} kg</td><td>Rs. {{ "%.0f"|format(item.value) }}</td><td><span class="badge-status">Ready to load</span></td></tr>
+      {% else %}
+      <tr><td colspan="4" class="empty-state">No shipments fit within the selected vehicle capacity.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% elif pending == 0 %}
+<div class="card empty-state">No shipments are currently available for a vehicle load plan.</div>
+{% endif %}
+{% endblock %}

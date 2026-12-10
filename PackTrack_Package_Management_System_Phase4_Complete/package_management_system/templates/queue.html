@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dispatch Desk | PackTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">Pickup operations</div>
+    <h1>Dispatch desk</h1>
+    <p>Booked shipments are listed in the order they are ready for pickup.</p>
+  </div>
+  <form method="POST">
+    <button class="btn btn-primary" {% if not queue_items %}disabled{% endif %}>Dispatch next shipment</button>
+  </form>
+</div>
+
+<div class="card overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Pickup order</th><th>Tracking number</th><th>Recipient</th><th>Booked on</th><th>Next step</th></tr></thead>
+      <tbody>
+      {% for p in queue_items %}
+      <tr>
+        <td><span class="badge-status">{{ loop.index }}</span></td>
+        <td><span class="tracking-code">{{ p.tracking_no }}</span></td>
+        <td>{{ p.receiver_name }}</td>
+        <td>{{ p.created_at }}</td>
+        <td><span class="text-secondary">Awaiting pickup</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="empty-state">There are no shipments waiting for dispatch.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

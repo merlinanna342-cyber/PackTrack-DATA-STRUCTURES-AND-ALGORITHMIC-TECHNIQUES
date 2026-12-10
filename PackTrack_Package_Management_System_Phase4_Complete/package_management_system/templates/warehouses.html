@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Facilities &amp; Routes | PackTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">Network management</div>
+    <h1>Facilities &amp; routes</h1>
+    <p>Maintain the locations and connections used to coordinate parcel movement.</p>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-5">
+    <div class="card p-4 h-100">
+      <h2 class="card-title mb-3">Add a facility</h2>
+      <form method="POST" action="{{ url_for('warehouses') }}">
+        <div class="mb-3"><label class="form-label" for="name">Facility name</label><input id="name" type="text" name="name" class="form-control" placeholder="e.g. Central Distribution Centre" required></div>
+        <div class="mb-3"><label class="form-label" for="location">City or region</label><input id="location" type="text" name="location" class="form-control" placeholder="e.g. Bengaluru" required></div>
+        <button class="btn btn-primary w-100">Add facility</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card p-4 h-100">
+      <h2 class="card-title mb-3">Connect facilities</h2>
+      <form method="POST" action="{{ url_for('add_link') }}">
+        <div class="row g-2">
+          <div class="col-md-6"><label class="form-label" for="from_warehouse">From</label><select id="from_warehouse" name="from_warehouse" class="form-select">{% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }}</option>{% endfor %}</select></div>
+          <div class="col-md-6"><label class="form-label" for="to_warehouse">To</label><select id="to_warehouse" name="to_warehouse" class="form-select">{% for w in warehouses %}<option value="{{ w.id }}">{{ w.name }}</option>{% endfor %}</select></div>
+          <div class="col-md-8"><label class="form-label" for="distance">Distance (km)</label><input id="distance" type="number" min="1" name="distance" class="form-control" placeholder="Distance between facilities" required></div>
+          <div class="col-md-4 d-flex align-items-end"><button class="btn btn-outline-primary w-100">Add connection</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card overflow-hidden h-100">
+      <div class="p-3"><h2 class="card-title mb-0">Service facilities</h2></div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0"><thead><tr><th>Facility</th><th>Location</th></tr></thead>
+          <tbody>{% for w in warehouses %}<tr><td class="fw-semibold">{{ w.name }}</td><td>{{ w.location }}</td></tr>{% else %}<tr><td colspan="2" class="empty-state">No facilities have been added.</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card overflow-hidden h-100">
+      <div class="p-3"><h2 class="card-title mb-0">Facility connections</h2></div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0"><thead><tr><th>Origin</th><th>Destination</th><th>Distance</th></tr></thead>
+          <tbody>{% for l in links %}<tr><td>{{ l.from_name }}</td><td>{{ l.to_name }}</td><td>{{ l.distance }} km</td></tr>{% else %}<tr><td colspan="3" class="empty-state">No facility connections have been added.</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

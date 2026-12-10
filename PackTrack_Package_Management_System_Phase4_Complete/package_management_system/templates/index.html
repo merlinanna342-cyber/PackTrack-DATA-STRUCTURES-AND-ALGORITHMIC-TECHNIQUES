@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}PackTrack | Delivery, made clear{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="eyebrow text-white-50">A better way to send</div>
+      <h1>Every delivery, right where it should be.</h1>
+      <p>Book a pickup, follow your shipment in real time, and know what to expect at every step of the journey.</p>
+      {% if not session.get('user_id') %}
+      <a href="{{ url_for('register') }}" class="btn btn-light me-2">Create your account</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-light">Sign in</a>
+      {% elif session.get('role') == 'user' %}
+      <a href="{{ url_for('book_package') }}" class="btn btn-light me-2">Book a shipment</a>
+      <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-light">View my shipments</a>
+      {% else %}
+      <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light">Open operations overview</a>
+      {% endif %}
+    </div>
+    <div class="col-lg-4 d-none d-lg-block">
+      <div class="hero-panel">
+        <div class="eyebrow text-white-50">Delivery, simplified</div>
+        <strong>From pickup to doorstep</strong>
+        <span>One place for booking, shipment updates, and delivery coordination.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">Built around your delivery</div>
+    <h2>Everything you need to ship with confidence</h2>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6 col-xl-3">
+    <div class="card feature-card">
+      <span class="feature-icon">01</span>
+      <h3 class="card-title">Simple booking</h3>
+      <p class="mb-0">Enter the recipient and parcel details, choose a service level, and get a clear shipping estimate.</p>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="card feature-card">
+      <span class="feature-icon">02</span>
+      <h3 class="card-title">Clear tracking</h3>
+      <p class="mb-0">Follow each shipment with a unique tracking number and a straightforward timeline of status updates.</p>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="card feature-card">
+      <span class="feature-icon">03</span>
+      <h3 class="card-title">Connected facilities</h3>
+      <p class="mb-0">Coordinate warehouse locations and delivery routes from one central operations workspace.</p>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="card feature-card">
+      <span class="feature-icon">04</span>
+      <h3 class="card-title">Reliable updates</h3>
+      <p class="mb-0">Keep shipment records current with clear handoffs and a complete history of delivery events.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
